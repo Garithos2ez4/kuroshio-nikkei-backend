@@ -7,19 +7,17 @@ import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.security.SecureRandom;
 import java.time.Instant;
 import java.util.Base64;
 import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Servicio JWT HS256 basado exclusivamente en APIs estándar de Java 21
- * para firmar y validar tokens stateless sin conflictos de serialización.
- */
 @Service
 public class JwtService {
 
+    private static final System.Logger LOGGER = System.getLogger(JwtService.class.getName());
     private static final String HEADER_JSON = "{\"alg\":\"HS256\",\"typ\":\"JWT\"}";
     private static final Pattern SUB_PATTERN = Pattern.compile("\"sub\"\\s*:\\s*\"([^\"]+)\"");
     private static final Pattern EXP_PATTERN = Pattern.compile("\"exp\"\\s*:\\s*(\\d+)");
@@ -30,7 +28,22 @@ public class JwtService {
     public JwtService(
             @Value("${app.jwt.secret}") String secret,
             @Value("${app.jwt.expiration-ms:86400000}") long expirationMs) {
-        this.secretBytes = secret.getBytes(StandardCharsets.UTF_8);
+        if (expirationMs <= 0) {
+            throw new IllegalArgumentException("La duración JWT debe ser positiva");
+        }
+        if (secret == null || secret.isBlank()) {
+            this.secretBytes = new byte[32];
+            new SecureRandom().nextBytes(this.secretBytes);
+            LOGGER.log(System.Logger.Level.WARNING,
+                    "JWT_SECRET no configurado: se utiliza una clave aleatoria temporal. "
+                            + "Las sesiones anteriores caducarán al reiniciar. Configure una clave estable para despliegues.");
+        } else {
+            this.secretBytes = secret.getBytes(StandardCharsets.UTF_8);
+            if (secretBytes.length < 32) {
+                throw new IllegalArgumentException("JWT_SECRET debe tener al menos 32 bytes; "
+                        + "elimine la variable para usar una clave temporal local");
+            }
+        }
         this.expirationMs = expirationMs;
     }
 

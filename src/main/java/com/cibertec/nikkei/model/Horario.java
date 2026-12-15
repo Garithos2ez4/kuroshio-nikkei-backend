@@ -5,10 +5,6 @@ import lombok.*;
 
 import java.time.LocalTime;
 
-/**
- * Entidad JPA que representa los bloques horarios de atención del restaurante Nikkei.
- * Cada bloque tiene una duración fija de 2 horas desde las 12:00 PM hasta las 12:00 AM.
- */
 @Entity
 @Table(name = "horarios")
 @Getter

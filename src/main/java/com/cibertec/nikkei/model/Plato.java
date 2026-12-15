@@ -5,10 +5,6 @@ import lombok.*;
 
 import java.math.BigDecimal;
 
-/**
- * Entidad JPA en 3FN que representa los platos de la Carta Nikkei
- * (Rolls Nikkei y especialidades peruano-japonesas).
- */
 @Entity
 @Table(name = "platos")
 @Getter

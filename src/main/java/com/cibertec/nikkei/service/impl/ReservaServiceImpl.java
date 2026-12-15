@@ -92,7 +92,7 @@ public class ReservaServiceImpl implements ReservaService {
                 .build();
         reserva.asignarDetalle(detalle);
 
-        Reserva guardada = reservaRepository.save(reserva);
+        Reserva guardada = reservaRepository.saveAndFlush(reserva);
         return toResponse(guardada);
     }
 
@@ -109,6 +109,9 @@ public class ReservaServiceImpl implements ReservaService {
         }
 
         Horario horario = findHorarioOrThrow(request.horarioId());
+        if (!horario.isActivo() && !reserva.getHorario().getId().equals(horario.getId())) {
+            throw new BusinessException("El horario seleccionado no está activo.");
+        }
         Plato platoSugerido = resolvePlato(request.platoId());
 
         DetalleReserva detalleActual = reserva.getDetalle();
@@ -134,7 +137,8 @@ public class ReservaServiceImpl implements ReservaService {
         detalleActual.setNotasEspeciales(request.notasEspeciales() != null ? request.notasEspeciales().trim() : null);
         detalleActual.setEstado(estadoFinal);
 
-        Reserva actualizada = reservaRepository.save(reserva);
+        reserva.sincronizarBloque();
+        Reserva actualizada = reservaRepository.saveAndFlush(reserva);
         return toResponse(actualizada);
     }
 

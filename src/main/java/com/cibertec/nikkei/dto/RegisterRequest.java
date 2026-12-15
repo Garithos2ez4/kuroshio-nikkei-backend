@@ -10,6 +10,7 @@ public record RegisterRequest(
         String nombreCompleto,
 
         @NotBlank(message = "El correo electrónico es obligatorio")
+        @jakarta.validation.constraints.Size(max = 120, message = "El correo no puede superar 120 caracteres")
         @Email(message = "El correo electrónico no tiene un formato válido")
         String email,
 
@@ -17,6 +18,7 @@ public record RegisterRequest(
         @Size(min = 6, max = 100, message = "La contraseña debe tener entre 6 y 100 caracteres")
         String password,
 
+        @jakarta.validation.constraints.Pattern(regexp = "ADMIN|ANFITRION", message = "El rol debe ser ADMIN o ANFITRION")
         String rol
 ) {
 }

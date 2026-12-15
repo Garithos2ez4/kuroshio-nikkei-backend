@@ -16,6 +16,7 @@ public record ReservaRequest(
         String clienteTelefono,
 
         @NotBlank(message = "El correo del cliente es obligatorio")
+        @jakarta.validation.constraints.Size(max = 120, message = "El correo no puede superar 120 caracteres")
         @Email(message = "El correo del cliente no tiene un formato válido")
         String clienteEmail,
 

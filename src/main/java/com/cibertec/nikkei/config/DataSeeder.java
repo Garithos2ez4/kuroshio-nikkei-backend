@@ -13,13 +13,8 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 
-/**
- * Inicializa datos normalizados en Tercera Forma Normal (3FN):
- * usuarios (BCrypt), clientes, horarios (6 turnos de 2h de 12:00 PM a 12:00 AM),
- * mesas Nikkei, los 11 platos de la Carta Nikkei, reservas y detalle_reservas.
- */
 @Component
-@Profile("!test")
+@Profile("demo & !test")
 @RequiredArgsConstructor
 public class DataSeeder implements CommandLineRunner {
 
@@ -190,24 +185,24 @@ public class DataSeeder implements CommandLineRunner {
         if (clienteRepository.count() == 0) {
             List<Cliente> clientes = List.of(
                     Cliente.builder()
-                            .nombreCompleto("Camila Paredes Quispe")
-                            .telefono("987654321")
-                            .email("camila.paredes@gmail.com")
+                            .nombreCompleto("Cliente Demo 1")
+                            .telefono("900000001")
+                            .email("cliente1@example.test")
                             .build(),
                     Cliente.builder()
-                            .nombreCompleto("Hiroshi Sato Mori")
-                            .telefono("945112233")
-                            .email("hsato@empresa.pe")
+                            .nombreCompleto("Cliente Demo 2")
+                            .telefono("900000002")
+                            .email("cliente2@example.test")
                             .build(),
                     Cliente.builder()
-                            .nombreCompleto("Lucía Fernández Rojas")
-                            .telefono("912334455")
-                            .email("lucia.fernandez@outlook.com")
+                            .nombreCompleto("Cliente Demo 3")
+                            .telefono("900000003")
+                            .email("cliente3@example.test")
                             .build(),
                     Cliente.builder()
-                            .nombreCompleto("Mateo Chávez Vargas")
-                            .telefono("998877665")
-                            .email("mchavez@correo.pe")
+                            .nombreCompleto("Cliente Demo 4")
+                            .telefono("900000004")
+                            .email("cliente4@example.test")
                             .build()
             );
             return clienteRepository.saveAll(clientes);
