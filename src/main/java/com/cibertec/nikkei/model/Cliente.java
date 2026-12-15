@@ -5,10 +5,6 @@ import lombok.*;
 
 import java.time.LocalDateTime;
 
-/**
- * Entidad JPA en 3FN que almacena los datos de contacto del cliente
- * sin duplicarlos en cada registro de la tabla reservas.
- */
 @Entity
 @Table(name = "clientes")
 @Getter

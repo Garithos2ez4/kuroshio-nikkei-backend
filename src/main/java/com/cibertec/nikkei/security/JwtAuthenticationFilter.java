@@ -39,7 +39,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         Optional<String> emailOpt = jwtService.extractValidSubject(token);
 
         if (emailOpt.isPresent() && SecurityContextHolder.getContext().getAuthentication() == null) {
-            UserDetails userDetails = userDetailsService.loadUserByUsername(emailOpt.get());
+            UserDetails userDetails;
+            try {
+                userDetails = userDetailsService.loadUserByUsername(emailOpt.get());
+            } catch (org.springframework.security.core.userdetails.UsernameNotFoundException ex) {
+                filterChain.doFilter(request, response);
+                return;
+            }
             if (userDetails.isEnabled()) {
                 UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
                         userDetails,

@@ -28,7 +28,10 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional(readOnly = true)
     public AuthResponse login(LoginRequest request) {
-        String emailNormalizado = request.email().trim().toLowerCase();
+        String emailNormalizado = request.email().trim().toLowerCase(java.util.Locale.ROOT);
+        if (request.password().getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
+            throw new org.springframework.security.authentication.BadCredentialsException("Contraseña inválida");
+        }
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(emailNormalizado, request.password())
         );
@@ -41,11 +44,14 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional
     public AuthResponse register(RegisterRequest request) {
-        String emailNormalizado = request.email().trim().toLowerCase();
+        String emailNormalizado = request.email().trim().toLowerCase(java.util.Locale.ROOT);
         if (usuarioRepository.existsByEmail(emailNormalizado)) {
             throw new BusinessException("Ya existe una cuenta registrada con el correo: " + emailNormalizado);
         }
 
+        if (request.password().getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
+            throw new BusinessException("La contraseña no puede superar 72 bytes en UTF-8.");
+        }
         String rolAsignado = "ANFITRION";
         if (request.rol() != null && request.rol().equalsIgnoreCase("ADMIN")) {
             rolAsignado = "ADMIN";
@@ -60,15 +66,19 @@ public class AuthServiceImpl implements AuthService {
                 .build();
 
         Usuario guardado = usuarioRepository.save(nuevo);
-        return buildAuthResponse(guardado);
+        return buildProfileResponse(guardado);
     }
 
     @Override
     @Transactional(readOnly = true)
     public AuthResponse getCurrentUser(String email) {
-        Usuario usuario = usuarioRepository.findByEmail(email.trim().toLowerCase())
+        Usuario usuario = usuarioRepository.findByEmail(email.trim().toLowerCase(java.util.Locale.ROOT))
                 .orElseThrow(() -> new ResourceNotFoundException("Usuario autenticado no encontrado."));
-        return buildAuthResponse(usuario);
+        return buildProfileResponse(usuario);
+    }
+
+    private AuthResponse buildProfileResponse(Usuario usuario) {
+        return new AuthResponse(null, null, usuario.getId(), usuario.getNombreCompleto(), usuario.getEmail(), usuario.getRol());
     }
 
     private AuthResponse buildAuthResponse(Usuario usuario) {

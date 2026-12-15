@@ -23,6 +23,7 @@ public record PlatoRequest(
         Integer piezas,
 
         @NotNull(message = "El precio es obligatorio")
+        @Digits(integer = 8, fraction = 2, message = "El precio admite hasta 8 enteros y 2 decimales")
         @DecimalMin(value = "0.10", message = "El precio debe ser mayor a 0")
         BigDecimal precio,
 

@@ -6,19 +6,13 @@ import lombok.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-/**
- * Cabecera de Reserva normalizada en Tercera Forma Normal (3FN).
- * Solo contiene datos propios del evento de reserva y llaves foráneas hacia
- * Cliente, Mesa, Horario (turno de 2 horas) y Usuario, mientras los invitados,
- * notas especiales y estado residen en DetalleReserva.
- */
 @Entity
 @Table(
         name = "reservas",
         uniqueConstraints = {
                 @UniqueConstraint(
-                        name = "uk_reserva_mesa_fecha_horario",
-                        columnNames = {"mesa_id", "fecha_reserva", "horario_id"}
+                        name = "uk_reserva_bloque_activo",
+                        columnNames = {"mesa_id", "fecha_reserva", "horario_id", "bloque_activo"}
                 )
         }
 )
@@ -58,6 +52,14 @@ public class Reserva {
     @OneToOne(mappedBy = "reserva", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private DetalleReserva detalle;
 
+    @Column(name = "bloque_activo")
+    @Builder.Default
+    private Boolean bloqueActivo = true;
+
+    public void sincronizarBloque() {
+        bloqueActivo = detalle != null && detalle.getEstado() == EstadoReserva.CANCELADA ? null : Boolean.TRUE;
+    }
+
     @Column(name = "creado_en", nullable = false, updatable = false)
     private LocalDateTime creadoEn;
 
@@ -66,10 +68,12 @@ public class Reserva {
         if (detalleReserva != null) {
             detalleReserva.setReserva(this);
         }
+        sincronizarBloque();
     }
 
     @PrePersist
     void prePersist() {
+        sincronizarBloque();
         if (creadoEn == null) {
             creadoEn = LocalDateTime.now();
         }
