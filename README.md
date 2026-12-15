@@ -90,3 +90,9 @@ La última petición debe devolver las mesas registradas en MySQL.
 ```
 
 Las pruebas utilizan H2 y no requieren iniciar MySQL. Los resultados se encuentran en `target/surefire-reports/`.
+
+## Frontend
+
+El frontend del proyecto está desarrollado en Angular y se encuentra disponible en el siguiente repositorio:
+
+[Ver repositorio del frontend](https://github.com/nw-start/kuroshio-nikkei-frontend)
