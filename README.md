@@ -13,6 +13,10 @@ El proyecto utiliza Spring Boot 4.1.2 e incluye Maven Wrapper, por lo que no es 
 
 ## Instalación
 
+Si se utiliza el ZIP del proyecto, descomprimirlo y abrir PowerShell en `nikkei-reservas/backend-spring` (la carpeta que contiene `pom.xml`). No es necesario clonar otro repositorio.
+
+Como alternativa, para obtener el código desde GitHub:
+
 ```powershell
 git clone https://github.com/Garithos2ez4/kuroshio-nikkei-backend.git
 cd kuroshio-nikkei-backend
@@ -20,9 +24,9 @@ cd kuroshio-nikkei-backend
 
 ### 1. Base de datos
 
-En MySQL Workbench, abrir y ejecutar el archivo `database/nikkei_reservas_db.sql`. Este crea la base de datos `nikkei_reservas_db` con sus tablas y datos iniciales.
+En MySQL Workbench, abrir y ejecutar únicamente `database/nikkei_reservas_db.sql` desde la carpeta del backend (`nikkei-reservas/backend-spring/database/nikkei_reservas_db.sql` dentro del ZIP). Este script crea la base de datos completa, sus tablas, restricciones, índices y datos iniciales de demostración. Ya incluye la columna `bloque_activo` y el índice `uk_reserva_bloque_activo`.
 
-Si se utiliza la base de datos de la versión anterior, realizar una copia de seguridad y ejecutar `database/migraciones/01_bloque_activo.sql` una sola vez, siempre que la tabla `reservas` todavía no tenga la columna `bloque_activo` y conserve el índice `uk_reserva_mesa_fecha_horario`. No volver a ejecutar el script completo sobre una base existente.
+Ejecutarlo una sola vez sobre una base nueva o vacía, sin tablas existentes. Si ya existe una base de una versión anterior, realizar una copia de seguridad antes de preparar una instalación limpia. No ejecutar el script sobre una base con tablas o datos que se deseen conservar.
 
 ### 2. Configuración
 
@@ -86,10 +90,10 @@ La última petición debe devolver las mesas registradas en MySQL.
 ## Pruebas
 
 ```powershell
-.\mvnw.cmd clean test
+.\mvnw.cmd clean verify
 ```
 
-Las pruebas utilizan H2 y no requieren iniciar MySQL. Los resultados se encuentran en `target/surefire-reports/`.
+Este comando ejecuta las pruebas y verifica la compilación y el empaquetado del backend. Las pruebas utilizan H2 y no requieren iniciar MySQL. Los resultados de las pruebas unitarias se encuentran en `target/surefire-reports/`. Un resultado exitoso no sustituye la comprobación integral con MySQL y Angular.
 
 ## Frontend
 
