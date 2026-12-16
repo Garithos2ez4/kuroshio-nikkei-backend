@@ -13,6 +13,11 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 
+/**
+ * Inicializa datos de demostración (perfil demo) normalizados en Tercera Forma Normal (3FN):
+ * usuarios (BCrypt), clientes, horarios (6 turnos de 2h de 12:00 PM a 12:00 AM),
+ * mesas Nikkei, los 11 platos de la Carta Nikkei, reservas y detalle_reservas.
+ */
 @Component
 @Profile("demo & !test")
 @RequiredArgsConstructor

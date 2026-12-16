@@ -12,6 +12,10 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * Entidad JPA que representa una mesa o espacio del restaurante Nikkei
+ * (Barra Omakase, Salón Principal, Terraza Nikkei, Privado Tatami).
+ */
 @Entity
 @Table(name = "mesas")
 @Getter

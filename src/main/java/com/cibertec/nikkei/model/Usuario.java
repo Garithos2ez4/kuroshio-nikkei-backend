@@ -15,6 +15,10 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
+/**
+ * Entidad JPA que representa a un usuario autenticable del sistema.
+ * La contraseña se almacena como un hash unidireccional con BCryptPasswordEncoder.
+ */
 @Entity
 @Table(name = "usuarios")
 @Getter

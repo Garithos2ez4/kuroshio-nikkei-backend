@@ -6,6 +6,13 @@ import lombok.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+/**
+ * Cabecera de Reserva normalizada en Tercera Forma Normal (3FN).
+ * Solo contiene datos propios del evento de reserva y llaves foráneas hacia
+ * Cliente, Mesa, Horario (turno de 2 horas) y Usuario, mientras los invitados,
+ * notas especiales y estado residen en DetalleReserva.
+ * bloqueActivo libera el horario al cancelar una reserva, sin borrar su historial.
+ */
 @Entity
 @Table(
         name = "reservas",

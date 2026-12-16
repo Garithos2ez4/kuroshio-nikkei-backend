@@ -14,6 +14,10 @@ import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+/**
+ * Servicio JWT HS256 basado exclusivamente en APIs estándar de Java 21
+ * para firmar y validar tokens stateless sin conflictos de serialización.
+ */
 @Service
 public class JwtService {
 

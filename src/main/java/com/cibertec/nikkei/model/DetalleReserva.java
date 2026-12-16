@@ -3,6 +3,11 @@ package com.cibertec.nikkei.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+/**
+ * Entidad JPA en 3FN que representa el detalle de la reserva:
+ * cantidad de invitados (numero_personas), experiencia gastronómica,
+ * plato sugerido de la Carta Nikkei, notas especiales y estado de la reserva.
+ */
 @Entity
 @Table(name = "detalle_reservas")
 @Getter
